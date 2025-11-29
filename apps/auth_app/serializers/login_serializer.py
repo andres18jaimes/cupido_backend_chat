@@ -19,21 +19,21 @@ class LoginSerializer(serializers.Serializer):
 
     email = serializers.EmailField()
     contrasena = serializers.CharField(write_only=True)
-    recaptcha_token = serializers.CharField(write_only=True)
+    #recaptcha_token = serializers.CharField(write_only=True)
 
-    def validate_recaptcha_token(self, value):
-        print("Token recibido en login:", value)
-        try:
-            success, details = verify_recaptcha_token(value)
-            print("Respuesta de Google en login:", details)
-        except Exception as e:
-            raise serializers.ValidationError(f"Error validando reCAPTCHA: {str(e)}")
+#    def validate_recaptcha_token(self, value):
+#        print("Token recibido en login:", value)
+#        try:
+#            success, details = verify_recaptcha_token(value)
+#            print("Respuesta de Google en login:", details)
+#        except Exception as e:
+#            raise serializers.ValidationError(f"Error validando reCAPTCHA: {str(e)}")
 
-        if not success:
-            error_codes = details.get("error-codes", [])
-            raise serializers.ValidationError(f"reCAPTCHA inválido. Códigos: {error_codes}")
+#        if not success:
+#            error_codes = details.get("error-codes", [])
+#            raise serializers.ValidationError(f"reCAPTCHA inválido. Códigos: {error_codes}")
 
-        return value
+#        return value
 
     def validate(self, attrs):
         email = attrs.get("email")

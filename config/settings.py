@@ -18,7 +18,7 @@ load_dotenv(os.path.join(BASE_DIR, '.env'))
 SECRET_KEY = os.getenv("SECRET_KEY", "insecure-default-key")
 RECAPTCHA_SECRET_KEY = os.getenv("RECAPTCHA_SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,localhost:8080,127.0.0.1:8080").split(",")
 
 # Validate essential env vars (fail early)
 required_envs = ["SECRET_KEY", "DATABASE_URL"]
@@ -49,6 +49,8 @@ CORS_ALLOW_CREDENTIALS = True
 # Applications
 # -------------------------
 INSTALLED_APPS = [
+# Añadi esto Gilberth
+    "daphne",
     # Django core apps
     "django.contrib.admin",
     "django.contrib.auth",
@@ -56,6 +58,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    #Añadi esto para el chat tiempo real
+    "channels",
 
  # Local apps
     "apps.auth_app",
@@ -111,6 +115,9 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
+
+#Aplication ASGI que usara CHANNELS
+ASGI_APPLICATION = 'config.asgi.application'
 
 # -------------------------
 # Database
@@ -231,4 +238,15 @@ LOGGING = {
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": os.getenv("LOG_LEVEL", "INFO")},
+}
+
+#Añadi esto otro para el chat
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            # Usamos la misma URL de Redis que ya tienes en tu .env
+            "hosts": [os.getenv('REDIS_URL', default='redis://localhost:6379/0')],
+        },
+    },
 }

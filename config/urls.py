@@ -41,10 +41,14 @@ urlpatterns = [
     path("api/v1/chat/", include(("apps.chat_app.urls", "chat_app"), namespace="chat")),
     path("api/v1/preferences/", include(("apps.preferences_app.urls", "preferences_app"), namespace="preferences")),
     
+    
 
     #Documentación de API
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema")),
+
+    # Api-Chat
+    path('api/v1/chat/', include('apps.chat_app.urls')),
 ]
 
 if settings.DEBUG:
